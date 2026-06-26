@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSphere — Next-Gen Cognitive Agriculture</title>
+  <meta name="description" content="We build intelligent systems at the intersection of robotics, biology, and data — redefining the nature of automated cultivation." />
+  <meta name="theme-color" content="#080b18" />
+
+  <!-- OG Tags -->
+  <meta property="og:title" content="AgriSphere — Next-Gen Cognitive Agriculture" />
+  <meta property="og:description" content="We build intelligent systems at the intersection of robotics, biology, and data — redefining the nature of automated cultivation." />
+  <meta property="og:type" content="website" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Three.js -->
+  <script src="three.min.js"></script>
+  <!-- Particles System -->
+  <script src="particles.js" defer></script>
+  <!-- App JS -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Custom Dynamic Cursor -->
+  <div id="custom-cursor" aria-hidden="true">
+    <span class="cursor-text"></span>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ─── Navigation ─── -->
+  <nav class="navbar" role="navigation" aria-label="Primary navigation">
+    <div class="navbar-content">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="AgriSphere — Home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 28 28" fill="none">
+            <defs>
+              <linearGradient id="logo-gradient" x1="3" y1="2" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#4488ff" />
+                <stop offset="0.5" stop-color="#7ccca3" />
+                <stop offset="1" stop-color="#ff6633" />
+              </linearGradient>
+            </defs>
+            <path d="M14 16 24.5 21 14 26 3.5 21Z" fill="url(#logo-gradient)" fill-opacity="0.3"/>
+            <path d="M14 9 24.5 14 14 19 3.5 14Z" fill="url(#logo-gradient)" fill-opacity="0.6"/>
+            <path d="M14 2 24.5 7 14 12 3.5 7Z" fill="url(#logo-gradient)"/>
+          </svg>
+        </div>
+        <span><span class="dim">agri</span>sphere</span>
+      </a>
+
+      <!-- Nav Links (glass pill) -->
+      <div class="nav-links">
+        <a href="#features" class="nav-link active">Innovations</a>
+        <a href="#about" class="nav-link">Principles</a>
+        <a href="#stats" class="nav-link">Stats</a>
+        <a href="#contact" class="nav-link">Inquire</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#contact" class="nav-cta">
+        <svg viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M2.5 14c0-3 2.5-4.6 5.5-4.6s5.5 1.6 5.5 4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Get started
+      </a>
+    </div>
+  </nav>
+
+  <!-- ─── Hero Section ─── -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot" aria-hidden="true"></span>
+      CULTIVATING THE COGNITIVE ERA
+    </div>
+
+    <h1 class="hero-title">
+      Systems that redefine the
+      <span class="accent">nature of cultivation</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      We build intelligent networks at the intersection of robotics, biology, and data —
+      where automated, sustainable agriculture comes to life.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">
+        <span>Inquire today</span>
+        <span class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+      <a href="#features" class="btn btn-secondary">Explore innovations</a>
+    </div>
+
+    <!-- Scroll Indicator + Connector spine -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+    <!-- Cylindrical connector that flows into the helix rail -->
+    <div class="hero-spine" aria-hidden="true">
+      <div class="hero-spine-line"></div>
+      <div class="hero-spine-glow"></div>
+    </div>
+  </section>
+
+  <!-- ─── Innovations Section (Active Theory 3D Cylinder Scroll) ─── -->
+  <section class="innovations-wrapper" id="features">
+    <!-- Sticky 3D stage — sticks for the entire scroll journey -->
+    <div class="innovations-stage">
+      <!-- Header sits above the 3D scene -->
+      <div class="innovations-header">
+        <div class="section-eyebrow">Featured Innovations</div>
+        <h2 class="innovations-title">Cognitive<br/>Ecology</h2>
+      </div>
+
+      <!-- Helix rail canvas — animated sine track on the left -->
+      <canvas id="helix-rail" class="helix-rail" aria-hidden="true"></canvas>
+
+      <!-- 3D Cylinder viewport -->
+      <div class="cylinder-viewport">
+        <div class="cylinder-scene" id="cylinder-scene">
+
+          <!-- Card 1: Smart Harvest -->
+          <div class="cyl-card" data-index="0" data-project="smart-harvest" data-color="#ffa147">
+            <div class="cyl-card-img-wrap">
+              <div class="cyl-card-overlay"></div>
+              <img src="assets/images/smart_harvest.png" alt="Smart Harvest" class="cyl-card-img" />
+            </div>
+            <div class="cyl-card-body">
+              <span class="cyl-card-meta">2026 · BioAg Industries · Robotics / AI</span>
+              <h3 class="cyl-card-title">Smart Harvest</h3>
+              <p class="cyl-card-desc">Automated orchard intelligence with neural-vision guided robotic arms.</p>
+            </div>
+            <div class="cyl-card-index">01</div>
+          </div>
+
+          <!-- Card 2: Hydroponic Sky-farms -->
+          <div class="cyl-card" data-index="1" data-project="hydroponic-skyfarms" data-color="#7ccca3">
+            <div class="cyl-card-img-wrap">
+              <div class="cyl-card-overlay"></div>
+              <img src="assets/images/skyfarms.png" alt="Hydroponic Sky-farms" class="cyl-card-img" />
+            </div>
+            <div class="cyl-card-body">
+              <span class="cyl-card-meta">2026 · Urban Canopy · Vertical Farming / IoT</span>
+              <h3 class="cyl-card-title">Hydroponic Sky-farms</h3>
+              <p class="cyl-card-desc">Ultra-efficient vertical farming with automated nutrient-injection loops.</p>
+            </div>
+            <div class="cyl-card-index">02</div>
+          </div>
+
+          <!-- Card 3: AquaFlora Biofuel -->
+          <div class="cyl-card" data-index="2" data-project="aquaflora-biofuel" data-color="#48bdb5">
+            <div class="cyl-card-img-wrap">
+              <div class="cyl-card-overlay"></div>
+              <img src="assets/images/aquaflora.png" alt="AquaFlora Biofuel" class="cyl-card-img" />
+            </div>
+            <div class="cyl-card-body">
+              <span class="cyl-card-meta">2025 · Pacific Green · Biofuel / Marine</span>
+              <h3 class="cyl-card-title">AquaFlora Biofuel</h3>
+              <p class="cyl-card-desc">Carbon-negative marine kelp cultivation with autonomous harvest drones.</p>
+            </div>
+            <div class="cyl-card-index">03</div>
+          </div>
+
+          <!-- Card 4: Neural BioShield -->
+          <div class="cyl-card" data-index="3" data-project="neural-bioshield" data-color="#e180fc">
+            <div class="cyl-card-img-wrap">
+              <div class="cyl-card-overlay"></div>
+              <img src="assets/images/bioshield.png" alt="Neural BioShield" class="cyl-card-img" />
+            </div>
+            <div class="cyl-card-body">
+              <span class="cyl-card-meta">2026 · Verdant Protect · Sensors / Drone</span>
+              <h3 class="cyl-card-title">Neural BioShield</h3>
+              <p class="cyl-card-desc">Early pest detection via acoustic sensor grids and micro-drone sweeps.</p>
+            </div>
+            <div class="cyl-card-index">04</div>
+          </div>
+
+        </div><!-- /cylinder-scene -->
+      </div><!-- /cylinder-viewport -->
+
+      <!-- Progress dots -->
+      <div class="cyl-progress" aria-hidden="true">
+        <span class="cyl-dot active" data-dot="0"></span>
+        <span class="cyl-dot" data-dot="1"></span>
+        <span class="cyl-dot" data-dot="2"></span>
+        <span class="cyl-dot" data-dot="3"></span>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="cyl-scroll-hint" aria-hidden="true">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div><!-- /innovations-stage -->
+  </section>
+
+  <!-- ─── Principles Section ─── -->
+  <section class="section showcase" id="about">
+    <div class="section-inner">
+      <div class="showcase-grid">
+        <div class="showcase-content">
+          <div class="section-eyebrow">Our Principles</div>
+          <h2 class="section-title">Where biology<br/>meets automation</h2>
+          <p class="section-desc" style="margin: 0; margin-top: 16px;">
+            We design systems that work in harmony with nature rather than overriding it. 
+            By uniting advanced machine intelligence with ecological science, we establish 
+            resilient pathways for food and resource security.
+          </p>
+          <ul class="showcase-list">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Real-time biological monitoring using deep learning vision
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Ultra-low resource expenditure via localized sensor nodes
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Decentralized mesh networks running self-healing farm nodes
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M16.667 5L7.5 14.167 3.333 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Carbon-negative energy crops and automated marine harvesters
+            </li>
+          </ul>
+        </div>
+        <div class="showcase-visual">
+          <div class="showcase-visual-inner">
+            <div class="showcase-visual-orb"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stats Section ─── -->
+  <section class="section stats" id="stats">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">By The Numbers</div>
+        <h2 class="section-title">Ecological impact</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="accent-blue" data-counter data-target="95" data-suffix="%">0</span>
+          </div>
+          <div class="stat-label">Water Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="accent-purple" data-counter data-target="40" data-suffix="%+">0</span>
+          </div>
+          <div class="stat-label">Yield Increase</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            <span class="accent-orange" data-counter data-target="12" data-suffix="k Tons">0</span>
+          </div>
+          <div class="stat-label">CO2 Offset</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            <span data-counter data-target="85" data-suffix="%">0</span>
+          </div>
+          <div class="stat-label">Cost Reduction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA Section ─── -->
+  <section class="section cta-section" id="contact">
+    <div class="section-inner">
+      <div class="cta-box">
+        <h2 class="cta-title">Ready to cultivate<br/>the cognitive era?</h2>
+        <p class="cta-desc">
+          Join the agricultural pioneers building the next generation of 
+          sustainable, automated ecosystems. Let's grow a resilient future together.
+        </p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary">
+            <span>Collaborate today</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="btn btn-secondary">Speak to our ecologists</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-text">© 2026 AgriSphere. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Service</a>
+        <a href="#" class="footer-link">Inquiries</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Project Detail Overlay ─── -->
+  <div id="project-overlay" class="project-overlay" aria-hidden="true">
+    <div class="overlay-backdrop"></div>
+    <div class="overlay-container">
+      <button class="overlay-close" aria-label="Close project">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      
+      <div class="overlay-content">
+        <div class="overlay-left">
+          <div class="overlay-meta"></div>
+          <h2 class="overlay-title"></h2>
+          <p class="overlay-desc"></p>
+          <div class="overlay-tech">
+            <span class="tech-label">DEPLOYED TECHNOLOGIES:</span>
+            <div class="tech-tags"></div>
+          </div>
+        </div>
+        <div class="overlay-right">
+          <div class="overlay-visual-container">
+            <img src="" alt="" class="overlay-visual-img" />
+          </div>
+          <div class="overlay-metrics">
+            <div class="metric-item">
+              <span class="metric-num val-1"></span>
+              <span class="metric-lbl lbl-1"></span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num val-2"></span>
+              <span class="metric-lbl lbl-2"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar Styles (inline for simplicity) -->
+  <style>
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 200;
+      background: transparent;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), #7ccca3, var(--accent-orange));
+      transition: width 50ms linear;
+      border-radius: 0 1px 1px 0;
+      box-shadow: 0 0 10px rgba(68, 136, 255, 0.5);
+    }
+  </style>
+</body>
+</html>
